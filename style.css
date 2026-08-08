@@ -1,0 +1,196 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f0c20 0%, #1a102f 50%, #2b0826 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+/* Arka Plan Süzülen Kalpler */
+#hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floating-heart {
+    position: absolute;
+    color: rgba(255, 65, 108, 0.6);
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Soru Kartı */
+.card-container {
+    z-index: 10;
+    width: 100%;
+    max-width: 450px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 1.3rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    color: #f1f1f1;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+button {
+    background: linear-gradient(45deg, #ff4b2b, #ff416c);
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+}
+
+    button:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 6px 20px rgba(255, 65, 108, 0.6);
+    }
+
+#btn-no {
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Kutlama Sayfası */
+#celebration-section, #final-section {
+    text-align: center;
+    z-index: 10;
+    width: 100%;
+    max-width: 800px;
+    animation: fadeIn 1s ease-in;
+}
+
+.glow-title {
+    font-size: 2.2rem;
+    text-shadow: 0 0 10px #ff416c, 0 0 20px #ff416c;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #d1d1d1;
+    margin-bottom: 30px;
+}
+
+/* Fotoğraf Galerisi */
+.gallery {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.photo-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 15px;
+    max-width: 280px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+    .photo-card:hover {
+        transform: rotate(-2deg) scale(1.05);
+    }
+
+    .photo-card img {
+        width: 100%;
+        border-radius: 10px;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .photo-card p {
+        margin-top: 10px;
+        font-size: 0.95rem;
+        color: #eee;
+    }
+
+/* Video Konteyner */
+.video-container {
+    margin-top: 20px;
+    background: rgba(0,0,0,0.5);
+    padding: 15px;
+    border-radius: 20px;
+}
+
+video {
+    width: 100%;
+    border-radius: 15px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

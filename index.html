@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Özel Bi' Sürpriz ✨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Süzülen Kalpler Arka Planı -->
+    <div id="hearts-bg"></div>
+
+    <!-- BÖLÜM 1: İnteraktif Soru Ekranı -->
+    <div id="intro-section" class="card-container">
+        <div class="card">
+            <div class="card-icon">🎁</div>
+            <h2 id="question-text">Bugün günlerden ne, biliyor musun? 🤔</h2>
+            <div class="button-group">
+                <button id="btn-yes" onclick="handleAnswer(true)">Evet, Biliyorum!</button>
+                <button id="btn-no" onclick="handleAnswer(false)">Hiiç Haberim Yok 👀</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BÖLÜM 2: Kutlama ve Müzikli Galeri -->
+    <div id="celebration-section" class="hidden">
+        <h1 class="glow-title">DOĞUM GÜNÜN KUTLU OLSUN SEVGİLİM ❤️</h1>
+        <p class="subtitle">İyi ki doğdun, iyi ki hayatımdasın...</p>
+
+        <!-- Gitar Arka Plan Müziği -->
+        <audio id="bg-music" src="assets/gitar-bg.mp3" loop></audio>
+
+        <!-- Fotoğraf Galerisi -->
+        <div class="gallery">
+            <div class="photo-card">
+                <img src="assets/foto1.jpg" alt="Fotoğraf 1">
+                <p>Her anımız çok özel... ✨</p>
+            </div>
+            <div class="photo-card">
+                <img src="assets/foto2.jpg" alt="Fotoğraf 2">
+                <p>En güzel gülüşün ❤️</p>
+            </div>
+        </div>
+
+        <!-- Son Sürpriz Butonu -->
+        <button class="surprise-btn" onclick="showFinalSurprise()">Sana Özel Bir Sürpriz Daha Var 🎸</button>
+    </div>
+
+    <!-- BÖLÜM 3: Video ve Müzik Sürprizi -->
+    <div id="final-section" class="hidden">
+        <h2 class="section-title">Sana Özel Bir Performans 🎸✨</h2>
+        <div class="video-container">
+            <video controls src="assets/gitar-video.mp4"></video>
+        </div>
+    </div>
+
+    <!-- Kalp Konfeti Kütüphanesi -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
