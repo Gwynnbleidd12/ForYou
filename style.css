@@ -6,13 +6,14 @@
 }
 
 body {
-    background: linear-gradient(135deg, #0f0c20 0%, #1a102f 50%, #2b0826 100%);
+    /* Bordo, Koyu Derin Kahve ve Mürdüm Tonlarında Arka Plan */
+    background: linear-gradient(135deg, #1f0813 0%, #2b111b 40%, #150a0f 70%, #0d0609 100%);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: #fff;
+    color: #f7ebe8;
     overflow-x: hidden;
     padding: 20px;
 }
@@ -30,9 +31,10 @@ body {
 
 .floating-heart {
     position: absolute;
-    color: rgba(255, 65, 108, 0.6);
+    color: rgba(224, 122, 142, 0.45); /* Gül kurusu / Pembe detaylar */
     font-size: 20px;
     animation: floatUp 6s linear infinite;
+    filter: drop-shadow(0 0 6px rgba(136, 14, 79, 0.6));
 }
 
 @keyframes floatUp {
@@ -55,29 +57,32 @@ body {
 .card-container {
     z-index: 10;
     width: 100%;
-    max-width: 450px;
+    max-width: 460px;
 }
 
 .card {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 20px;
+    /* Kahve-Bordo Cam Efekti (Glassmorphism) */
+    background: rgba(43, 20, 30, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(224, 122, 142, 0.25);
+    border-radius: 24px;
     padding: 40px 30px;
     text-align: center;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(224, 122, 142, 0.1);
 }
 
 .card-icon {
     font-size: 3rem;
     margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px rgba(136, 14, 79, 0.5));
 }
 
 h2 {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
     line-height: 1.5;
     margin-bottom: 25px;
-    color: #f1f1f1;
+    color: #faece9;
 }
 
 .button-group {
@@ -87,28 +92,37 @@ h2 {
     flex-wrap: wrap;
 }
 
+/* Ana "Evet / Olumlu" Butonu: Bordodan Pembe Gül Kurusuna Geçiş */
 button {
-    background: linear-gradient(45deg, #ff4b2b, #ff416c);
+    background: linear-gradient(135deg, #880e4f 0%, #ad1457 50%, #e07a8e 100%);
     border: none;
-    color: white;
-    padding: 12px 24px;
+    color: #fff;
+    padding: 13px 26px;
     font-size: 1rem;
     font-weight: 600;
     border-radius: 30px;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+    box-shadow: 0 4px 18px rgba(136, 14, 79, 0.5);
 }
 
     button:hover {
         transform: translateY(-3px) scale(1.03);
-        box-shadow: 0 6px 20px rgba(255, 65, 108, 0.6);
+        box-shadow: 0 6px 24px rgba(224, 122, 142, 0.7);
     }
 
+/* "Hayır / Olumsuz" Butonu: Koyu Kahve / Mürdüm Transparan */
 #btn-no {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(61, 35, 45, 0.6);
+    border: 1px solid rgba(224, 122, 142, 0.2);
+    color: #e5cdcd;
     box-shadow: none;
 }
+
+    #btn-no:hover {
+        background: rgba(90, 48, 65, 0.8);
+        color: #fff;
+    }
 
 .hidden {
     display: none !important;
@@ -119,68 +133,90 @@ button {
     text-align: center;
     z-index: 10;
     width: 100%;
-    max-width: 800px;
-    animation: fadeIn 1s ease-in;
+    max-width: 850px;
+    animation: fadeIn 1.2s ease-in-out;
 }
 
 .glow-title {
-    font-size: 2.2rem;
-    text-shadow: 0 0 10px #ff416c, 0 0 20px #ff416c;
-    margin-bottom: 10px;
+    font-size: 2.3rem;
+    color: #fff;
+    /* Bordo & Pembe Işıma */
+    text-shadow: 0 0 12px #880e4f, 0 0 24px #e07a8e, 0 0 45px #880e4f;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
 }
 
 .subtitle {
     font-size: 1.2rem;
-    color: #d1d1d1;
-    margin-bottom: 30px;
+    color: #e5cdcd;
+    margin-bottom: 35px;
+    font-style: italic;
 }
 
 /* Fotoğraf Galerisi */
 .gallery {
     display: flex;
     justify-content: center;
-    gap: 20px;
+    gap: 25px;
     flex-wrap: wrap;
-    margin-bottom: 40px;
+    margin-bottom: 45px;
 }
 
 .photo-card {
-    background: rgba(255, 255, 255, 0.1);
-    padding: 15px;
-    border-radius: 15px;
+    background: rgba(43, 20, 30, 0.7);
+    border: 1px solid rgba(224, 122, 142, 0.2);
+    padding: 16px;
+    border-radius: 18px;
     max-width: 280px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    transition: transform 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
 }
 
     .photo-card:hover {
-        transform: rotate(-2deg) scale(1.05);
+        transform: rotate(-2deg) scale(1.04);
+        border-color: rgba(224, 122, 142, 0.5);
+        box-shadow: 0 12px 30px rgba(136, 14, 79, 0.4);
     }
 
     .photo-card img {
         width: 100%;
-        border-radius: 10px;
+        border-radius: 12px;
         height: 250px;
         object-fit: cover;
     }
 
     .photo-card p {
-        margin-top: 10px;
+        margin-top: 12px;
         font-size: 0.95rem;
-        color: #eee;
+        color: #f7ebe8;
     }
 
+.surprise-btn {
+    margin-top: 10px;
+    padding: 15px 32px;
+    font-size: 1.05rem;
+}
+
 /* Video Konteyner */
+.section-title {
+    font-size: 1.8rem;
+    color: #f7ebe8;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(224, 122, 142, 0.5);
+}
+
 .video-container {
     margin-top: 20px;
-    background: rgba(0,0,0,0.5);
-    padding: 15px;
-    border-radius: 20px;
+    background: rgba(20, 8, 14, 0.8);
+    border: 1px solid rgba(224, 122, 142, 0.25);
+    padding: 18px;
+    border-radius: 22px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7);
 }
 
 video {
     width: 100%;
-    border-radius: 15px;
+    border-radius: 14px;
 }
 
 @keyframes fadeIn {

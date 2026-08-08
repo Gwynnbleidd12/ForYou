@@ -1,34 +1,78 @@
-// Sorular
+// Sorular ve Olumsuz Butona Basıldığında Çıkacak Esprili Mesajlar
 const questions = [
     {
         text: "Bugün günlerden ne, biliyor musun? 🤔",
         yesBtn: "Evet, Biliyorum!",
-        noBtn: "Hiiç Haberim Yok 👀"
+        noBtn: "Hiiç Haberim Yok 👀",
+        warnings: [
+            "Emin misin? Bence çok iyi biliyorsun... 🤨",
+            "Hala hatırlamadın mı yani? Tekrar düşün! 🙈",
+            "Son kararın mı? Kaçışın yok, 'Evet'e basacaksın! 😄"
+        ]
     },
     {
         text: "Peki dünyadaki en özel insanın doğum günü olduğunu? 🥺✨",
         yesBtn: "Tabii ki Biliyorum! 💖",
-        noBtn: "Aaa Gerçekten mi?"
+        noBtn: "Aaa Gerçekten mi?",
+        warnings: [
+            "Emin misin? Bence dünyadaki en özel insan sensin! ❤️",
+            "Cidden bilmiyor gibi mi yapacaksın? 🥺",
+            "Pek inandırıcı gelmedi, hadi 'Tabii ki Biliyorum'a bas! ✨"
+        ]
     },
     {
-        text: "Sana özel hazırladığım bu sürprize hazır mısın? 🚀🎸",
-        yesBtn: "Çok Hazırım! 😍",
-        noBtn: "Bilemedim ki... 🙈"
+        text: "Peki seni gerçekten çok sevdiğimi biliyor musun? 🥺👉👈",
+        yesBtn: "Biliyorum, ben de seni çok seviyorum! ❤️",
+        noBtn: "Bilmem ki... 🫣",
+        warnings: [
+            "Nasıl bilmezsin ya? Çok ama çok seviyorum! 🥺",
+            "Tekrar düşün bak, kalbim kırılır... 💔",
+            "Bence gayet iyi biliyorsun, uzatma da 'Biliyorum'a bas! 🥰"
+        ]
+    },
+    {
+        text: "Would you join me in death? 🌹🖤",
+        yesBtn: "Yes, always! 🖤",
+        noBtn: "No way... ☠️",
+        warnings: [
+            "There is no escape... 🗡️",
+            "Are you sure? Choose wisely... 🖤",
+            "You have no choice, say YES! 🌹"
+        ]
     }
 ];
 
 let currentQuestion = 0;
+let warningIndex = 0;
 
-// Soru Geçişleri
+// Doğru veya Yanlış Cevap Mantığı
 function handleAnswer(isYes) {
-    currentQuestion++;
-    if (currentQuestion < questions.length) {
-        const q = questions[currentQuestion];
-        document.getElementById("question-text").innerText = q.text;
-        document.getElementById("btn-yes").innerText = q.yesBtn;
-        document.getElementById("btn-no").innerText = q.noBtn;
+    const currentQ = questions[currentQuestion];
+
+    if (isYes) {
+        // "EVET" / Olumlu cevaba basıldıysa sonraki soruya geç
+        currentQuestion++;
+        warningIndex = 0; // Uyarı sayacını sıfırla
+
+        if (currentQuestion < questions.length) {
+            // Sonraki sorunun bilgilerini ekrana bas
+            const nextQ = questions[currentQuestion];
+            document.getElementById("question-text").innerText = nextQ.text;
+            document.getElementById("btn-yes").innerText = nextQ.yesBtn;
+            document.getElementById("btn-no").innerText = nextQ.noBtn;
+        } else {
+            // Tüm sorular bitti, hediyeyi / kutlamayı başlat!
+            startSurprise();
+        }
     } else {
-        startSurprise();
+        // "HAYIR" / Olumsuz cevaba basıldıysa uyarılardan göster
+        if (warningIndex < currentQ.warnings.length) {
+            document.getElementById("question-text").innerText = currentQ.warnings[warningIndex];
+            warningIndex++;
+        } else {
+            // Bütün uyarılar bittiyse tatlı bir yönlendirme yap
+            document.getElementById("question-text").innerText = "Diğer butona basmaktan başka çaren yok! 😉❤️";
+        }
     }
 }
 
@@ -37,18 +81,18 @@ function startSurprise() {
     document.getElementById("intro-section").classList.add("hidden");
     document.getElementById("celebration-section").classList.remove("hidden");
 
-    // Müzik Başlat
+    // Arka plan müziğini başlat
     const music = document.getElementById("bg-music");
     if (music) {
         music.play().catch(e => console.log("Müzik çalma izni bekleniyor:", e));
     }
 
-    // Kalp Konfetileri
+    // Kalp Konfetileri Patlat
     confetti({
-        particleCount: 100,
-        spread: 70,
+        particleCount: 150,
+        spread: 90,
         origin: { y: 0.6 },
-        colors: ['#ff416c', '#ff4b2b', '#ffffff']
+        colors: ['#ff416c', '#ff4b2b', '#ffffff', '#8b0000']
     });
 }
 
@@ -61,6 +105,7 @@ function showFinalSurprise() {
 // Arka Plan Kalp Üretici
 function createFloatingHearts() {
     const container = document.getElementById("hearts-bg");
+    if (!container) return;
     for (let i = 0; i < 20; i++) {
         const heart = document.createElement("div");
         heart.className = "floating-heart";
