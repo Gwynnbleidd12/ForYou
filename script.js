@@ -126,4 +126,19 @@ document.addEventListener("DOMContentLoaded", () => {
             bgMusic.play().catch(e => console.log("Müzik tekrar başlatılamadı:", e));
         });
     }
+
+    // Kullanıcının ekrandaki ilk etkileşiminde müziği başlatır
+    function startMusicOnFirstClick() {
+        const music = document.getElementById("bg-music");
+        if (music) {
+            music.play().then(() => {
+                // Müzik başladıktan sonra dinleyiciyi kaldır
+                document.removeEventListener("click", startMusicOnFirstClick);
+                document.removeEventListener("touchstart", startMusicOnFirstClick);
+            }).catch(e => console.log("Otomatik çalma engellendi:", e));
+        }
+    }
+
+    document.addEventListener("click", startMusicOnFirstClick);
+    document.addEventListener("touchstart", startMusicOnFirstClick);
 });
