@@ -1,4 +1,4 @@
-// Sorular ve Olumsuz Butona Basıldığında Çıkacak Esprili Mesajlar
+// Sorular ve Olumsuz Butona Basıldığında Çıkacak Mesajlar
 const questions = [
     {
         text: "Bugün günlerden ne, biliyor musun? 🤔",
@@ -50,27 +50,22 @@ function handleAnswer(isYes) {
     const currentQ = questions[currentQuestion];
 
     if (isYes) {
-        // "EVET" / Olumlu cevaba basıldıysa sonraki soruya geç
         currentQuestion++;
-        warningIndex = 0; // Uyarı sayacını sıfırla
+        warningIndex = 0;
 
         if (currentQuestion < questions.length) {
-            // Sonraki sorunun bilgilerini ekrana bas
             const nextQ = questions[currentQuestion];
             document.getElementById("question-text").innerText = nextQ.text;
             document.getElementById("btn-yes").innerText = nextQ.yesBtn;
             document.getElementById("btn-no").innerText = nextQ.noBtn;
         } else {
-            // Tüm sorular bitti, hediyeyi / kutlamayı başlat!
             startSurprise();
         }
     } else {
-        // "HAYIR" / Olumsuz cevaba basıldıysa uyarılardan göster
         if (warningIndex < currentQ.warnings.length) {
             document.getElementById("question-text").innerText = currentQ.warnings[warningIndex];
             warningIndex++;
         } else {
-            // Bütün uyarılar bittiyse tatlı bir yönlendirme yap
             document.getElementById("question-text").innerText = "Diğer butona basmaktan başka çaren yok! 😉❤️";
         }
     }
@@ -81,13 +76,11 @@ function startSurprise() {
     document.getElementById("intro-section").classList.add("hidden");
     document.getElementById("celebration-section").classList.remove("hidden");
 
-    // Arka plan müziğini başlat
     const music = document.getElementById("bg-music");
     if (music) {
         music.play().catch(e => console.log("Müzik çalma izni bekleniyor:", e));
     }
 
-    // Kalp Konfetileri Patlat
     confetti({
         particleCount: 150,
         spread: 90,
@@ -118,3 +111,19 @@ function createFloatingHearts() {
 }
 
 createFloatingHearts();
+
+// Video Başlatıldığında Arka Plan Müziğini Durdurma
+document.addEventListener("DOMContentLoaded", () => {
+    const video = document.querySelector("#final-section video");
+    const bgMusic = document.getElementById("bg-music");
+
+    if (video && bgMusic) {
+        video.addEventListener("play", () => {
+            bgMusic.pause();
+        });
+
+        video.addEventListener("pause", () => {
+            bgMusic.play().catch(e => console.log("Müzik tekrar başlatılamadı:", e));
+        });
+    }
+});
